@@ -1,0 +1,62 @@
+.app-shell {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  box-sizing: border-box;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(0, 255, 194, 0.22), transparent 35%),
+    radial-gradient(circle at 84% 12%, rgba(0, 157, 255, 0.2), transparent 38%),
+    radial-gradient(circle at 80% 85%, rgba(255, 0, 153, 0.18), transparent 42%),
+    linear-gradient(160deg, #06080f 0%, #0a1224 40%, #0b0d16 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.app-shell::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0, 255, 194, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 157, 255, 0.08) 1px, transparent 1px);
+  background-size: 38px 38px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.95), rgba(0, 0, 0, 0.4));
+  pointer-events: none;
+}
+
+.app-shell::after {
+  content: '';
+  position: absolute;
+  inset: -30%;
+  background: conic-gradient(
+    from 90deg,
+    rgba(0, 255, 194, 0) 0deg,
+    rgba(0, 255, 194, 0.12) 90deg,
+    rgba(255, 0, 153, 0.12) 170deg,
+    rgba(0, 157, 255, 0.1) 250deg,
+    rgba(0, 255, 194, 0) 360deg
+  );
+  animation: gamerGlow 12s linear infinite;
+  pointer-events: none;
+}
+
+.app-shell > * {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes gamerGlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 640px) {
+  .app-shell {
+    padding: 16px;
+  }
+}

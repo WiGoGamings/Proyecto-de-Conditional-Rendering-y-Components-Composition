@@ -1,0 +1,107 @@
+.game-card {
+  width: min(520px, 100%);
+  padding: 36px;
+  border: 1px solid rgba(0, 255, 194, 0.35);
+  border-radius: 22px;
+  box-shadow:
+    0 0 0 1px rgba(0, 157, 255, 0.18),
+    0 16px 38px rgba(0, 0, 0, 0.45),
+    0 0 40px rgba(0, 255, 194, 0.22);
+  background: linear-gradient(180deg, rgba(10, 17, 33, 0.92), rgba(8, 12, 25, 0.96));
+  backdrop-filter: blur(4px);
+}
+
+.game-card h1 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  letter-spacing: -0.02em;
+  color: #c7fbff;
+  text-shadow: 0 0 14px rgba(0, 255, 194, 0.35);
+}
+
+.game-description {
+  margin: 12px 0 28px;
+  color: #93afcc;
+}
+
+.guess-form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+}
+
+.guess-form input,
+.guess-form button,
+.restart-button {
+  border-radius: 12px;
+  border: 1px solid transparent;
+  font-size: 1rem;
+  font-family: inherit;
+}
+
+.guess-form input {
+  padding: 12px 14px;
+  border-color: rgba(0, 255, 194, 0.22);
+  background: rgba(6, 12, 23, 0.85);
+  color: #e8fbff;
+}
+
+.guess-form input:focus-visible {
+  outline: 2px solid #00ffd2;
+  outline-offset: 2px;
+}
+
+.guess-form button,
+.restart-button {
+  padding: 12px 18px;
+  color: #eaffff;
+  background: linear-gradient(140deg, #0061ff, #00c7a1);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.guess-form button:hover,
+.restart-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(0, 136, 255, 0.45);
+}
+
+.guess-form button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.game-message {
+  margin: 18px 0 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+}
+
+.game-message-hint {
+  color: #7fe9ff;
+  background: rgba(0, 157, 255, 0.18);
+}
+
+.game-message-success {
+  color: #72ffd2;
+  background: rgba(0, 255, 194, 0.16);
+}
+
+.attempts {
+  margin: 0 0 20px;
+  color: #9cc8ec;
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .game-card {
+    padding: 24px;
+    border-radius: 18px;
+  }
+
+  .guess-form {
+    grid-template-columns: 1fr;
+  }
+}
